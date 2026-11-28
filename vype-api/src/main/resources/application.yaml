@@ -40,8 +40,8 @@ spring:
 
   servlet:
     multipart:
-      max-file-size: 100MB
-      max-request-size: 100MB
+      max-file-size: ${MEDIA_MULTIPART_MAX_FILE_SIZE:100MB}
+      max-request-size: ${MEDIA_MULTIPART_MAX_REQUEST_SIZE:105MB}
 
   mail:
     host: ${SPRING_MAIL_HOST:localhost}
@@ -74,6 +74,17 @@ app:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
   mail:
     from: ${MAIL_FROM:no-reply@vype.local}
+  r2:
+    endpoint: ${R2_ENDPOINT}
+    access-key-id: ${R2_ACCESS_KEY_ID}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY}
+    bucket: ${R2_BUCKET}
+    region: ${R2_REGION:auto}
+    presign-ttl: ${R2_PRESIGN_TTL:10m}
+    max-image-size: ${R2_MAX_IMAGE_SIZE:10MB}
+    max-video-size: ${R2_MAX_VIDEO_SIZE:100MB}
+    max-image-pixels: ${R2_MAX_IMAGE_PIXELS:40000000}
+    cleanup-cron: ${R2_CLEANUP_CRON:0 30 3 * * *}
 
 management:
   endpoints:

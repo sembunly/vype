@@ -17,10 +17,6 @@ public class UserMapper {
                 user.getStatus(), user.getEmailVerifiedAt(), user.getLastLoginAt(), user.getCreatedAt(), toProfile(profile));
     }
 
-    public UserDtos.PublicUserResponse toPublicUser(User user, UserProfile profile) {
-        return new UserDtos.PublicUserResponse(user.getId(), user.getUsername(), user.getCreatedAt(), toProfile(profile));
-    }
-
     public UserDtos.SettingsResponse toSettings(UserSettings settings) {
         return new UserDtos.SettingsResponse(settings.isPrivateAccount(), settings.isShowOnlineStatus(),
                 settings.getAllowMessages(), settings.getAllowStoryReplies(), settings.getAllowComments(),

@@ -1,6 +1,8 @@
 package com.sembunly.vype.modules.user.controller;
 
 import com.sembunly.vype.modules.auth.dto.AuthDtos;
+import com.sembunly.vype.modules.social.dto.SocialDtos;
+import com.sembunly.vype.modules.social.service.SocialService;
 import com.sembunly.vype.modules.user.dto.UserDtos;
 import com.sembunly.vype.modules.user.service.UserService;
 import com.sembunly.vype.security.service.AuthPrincipal;
@@ -15,12 +17,17 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Users")
 public class UserController {
     private final UserService users;
+    private final SocialService social;
 
-    public UserController(UserService users) { this.users = users; }
+    public UserController(UserService users, SocialService social) {
+        this.users = users;
+        this.social = social;
+    }
 
     @GetMapping("/by-username/{username}")
-    UserDtos.PublicUserResponse publicProfile(@PathVariable String username) {
-        return users.publicProfile(username);
+    SocialDtos.PublicProfileResponse publicProfile(@PathVariable String username,
+                                                   @AuthenticationPrincipal AuthPrincipal principal) {
+        return social.profile(username, principal == null ? null : principal.id());
     }
 
     @GetMapping("/me")

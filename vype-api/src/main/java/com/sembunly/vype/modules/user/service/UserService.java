@@ -3,6 +3,7 @@ package com.sembunly.vype.modules.user.service;
 import com.sembunly.vype.common.exception.ApiException;
 import com.sembunly.vype.modules.auth.repository.*;
 import com.sembunly.vype.modules.auth.service.AuthService;
+import com.sembunly.vype.modules.social.service.SocialService;
 import com.sembunly.vype.modules.user.dto.UserDtos;
 import com.sembunly.vype.modules.user.entity.*;
 import com.sembunly.vype.modules.user.mapper.UserMapper;
@@ -25,10 +26,11 @@ public class UserService {
     private final PasswordEncoder passwords;
     private final UserMapper mapper;
     private final AuthService auth;
+    private final SocialService social;
 
     public UserService(UserRepository users, UserProfileRepository profiles, UserSettingsRepository settings,
                        RefreshTokenRepository refreshTokens, UserDeviceRepository devices,
-                       PasswordEncoder passwords, UserMapper mapper, AuthService auth) {
+                       PasswordEncoder passwords, UserMapper mapper, AuthService auth, SocialService social) {
         this.users = users;
         this.profiles = profiles;
         this.settings = settings;
@@ -37,19 +39,12 @@ public class UserService {
         this.passwords = passwords;
         this.mapper = mapper;
         this.auth = auth;
+        this.social = social;
     }
 
     @Transactional(readOnly = true)
     public UserDtos.UserResponse me(UUID userId) {
         return mapper.toUser(requiredUser(userId), requiredProfile(userId));
-    }
-
-    @Transactional(readOnly = true)
-    public UserDtos.PublicUserResponse publicProfile(String username) {
-        User user = users.findByUsernameIgnoreCase(username)
-                .filter(u -> u.getActive() == 1 && u.getDeletedAt() == null && u.getStatus() == User.Status.ACTIVE)
-                .orElseThrow(() -> ApiException.notFound("User not found"));
-        return mapper.toPublicUser(user, requiredProfile(user.getId()));
     }
 
     @Transactional
@@ -139,6 +134,7 @@ public class UserService {
     public void softDelete(UUID userId) {
         User user = requiredUser(userId);
         Instant now = Instant.now();
+        social.removeAllRelationshipsForUser(userId);
         user.setStatus(User.Status.DEACTIVATED);
         user.setDeletedAt(now);
         user.setActive((short) 0);

@@ -21,9 +21,6 @@ public final class UserDtos {
             Instant emailVerifiedAt, Instant lastLoginAt, Instant createdAt,
             ProfileResponse profile) { }
 
-    public record PublicUserResponse(
-            UUID id, String username, Instant createdAt, ProfileResponse profile) { }
-
     public record UpdateProfileRequest(
             @Size(min = 1, max = 100) String displayName,
             @Size(max = 150) String bio,
