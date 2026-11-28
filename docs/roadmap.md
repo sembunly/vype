@@ -1,6 +1,6 @@
 # VYPE --- Development Roadmap
 
-**Progress:** 4 / 15 phases (27%) \| **Remaining:** 11 phases
+**Progress:** 5 / 15 phases (33%) \| **Remaining:** 10 phases
 
 **Architecture:** Spring Boot modular monolith, Java 21, PostgreSQL, Redis, Cloudflare R2, Docker, Nginx, Flutter, GetX, Dio and FCM.
 
@@ -45,11 +45,11 @@ Completion is based on reported implementation, not verified builds or tests. Pr
 
 ## Phase 05 --- Posts & Carousel
 
-**Status:** Pending
+**Status:** Completed (implemented)
 
--   [ ] Create, edit and soft-delete posts
--   [ ] Multiple images and videos
--   [ ] Captions, hashtags and visibility
+-   [x] Create, edit and soft-delete posts
+-   [x] Multiple images and videos
+-   [x] Captions, hashtags and visibility
 
 ## Phase 06 --- Feed & Interactions
 
