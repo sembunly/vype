@@ -1,0 +1,86 @@
+# VYPE ERD
+
+Foreign-key overview; optional and unique relationships are specified in schema.sql.
+
+```mermaid
+erDiagram
+    USERS ||--o{ USER_DEVICES : references
+    USERS ||--o{ REFRESH_TOKENS : references
+    USER_DEVICES ||--o{ REFRESH_TOKENS : references
+    REFRESH_TOKENS ||--o{ REFRESH_TOKENS : references
+    USERS ||--o{ PASSWORD_RESET_TOKENS : references
+    USERS ||--o{ EMAIL_VERIFICATION_TOKENS : references
+    USERS ||--o{ MEDIA_ASSETS : references
+    USERS ||--o{ USER_PROFILES : references
+    MEDIA_ASSETS ||--o{ USER_PROFILES : references
+    USERS ||--o{ USER_SETTINGS : references
+    USERS ||--o{ FOLLOWS : references
+    USERS ||--o{ FOLLOWS : references
+    USERS ||--o{ BLOCKS : references
+    USERS ||--o{ BLOCKS : references
+    USERS ||--o{ POSTS : references
+    POSTS ||--o{ POST_MEDIA : references
+    MEDIA_ASSETS ||--o{ POST_MEDIA : references
+    POSTS ||--o{ POST_LIKES : references
+    USERS ||--o{ POST_LIKES : references
+    POSTS ||--o{ COMMENTS : references
+    USERS ||--o{ COMMENTS : references
+    COMMENTS ||--o{ COMMENTS : references
+    COMMENTS ||--o{ COMMENT_LIKES : references
+    USERS ||--o{ COMMENT_LIKES : references
+    USERS ||--o{ BOOKMARKS : references
+    POSTS ||--o{ BOOKMARKS : references
+    POSTS ||--o{ POST_SHARES : references
+    USERS ||--o{ POST_SHARES : references
+    POSTS ||--o{ POST_HASHTAGS : references
+    HASHTAGS ||--o{ POST_HASHTAGS : references
+    MEDIA_ASSETS ||--o{ MUSIC_ARTISTS : references
+    MUSIC_ARTISTS ||--o{ MUSIC_TRACKS : references
+    MEDIA_ASSETS ||--o{ MUSIC_TRACKS : references
+    MEDIA_ASSETS ||--o{ MUSIC_TRACKS : references
+    MUSIC_TRACKS ||--o{ MUSIC_LICENSES : references
+    POSTS ||--o{ POST_MUSIC : references
+    MUSIC_TRACKS ||--o{ POST_MUSIC : references
+    USERS ||--o{ STORIES : references
+    STORIES ||--o{ STORY_MEDIA : references
+    MEDIA_ASSETS ||--o{ STORY_MEDIA : references
+    STORIES ||--o{ STORY_VIEWS : references
+    USERS ||--o{ STORY_VIEWS : references
+    STORIES ||--o{ STORY_REACTIONS : references
+    USERS ||--o{ STORY_REACTIONS : references
+    STORIES ||--o{ STORY_MUSIC : references
+    MUSIC_TRACKS ||--o{ STORY_MUSIC : references
+    POSTS ||--o{ REEL_VIEWS : references
+    USERS ||--o{ REEL_VIEWS : references
+    USERS ||--o{ CONVERSATIONS : references
+    USERS ||--o{ CONVERSATIONS : references
+    USERS ||--o{ CONVERSATIONS : references
+    CONVERSATIONS ||--o{ CONVERSATION_MEMBERS : references
+    USERS ||--o{ CONVERSATION_MEMBERS : references
+    CONVERSATIONS ||--o{ MESSAGES : references
+    USERS ||--o{ MESSAGES : references
+    POSTS ||--o{ MESSAGES : references
+    STORIES ||--o{ MESSAGES : references
+    CONVERSATION_MEMBERS ||--o{ MESSAGES : references
+    MESSAGES ||--o{ MESSAGES : references
+    MESSAGES ||--o{ MESSAGE_MEDIA : references
+    MEDIA_ASSETS ||--o{ MESSAGE_MEDIA : references
+    MESSAGES ||--o{ MESSAGE_RECEIPTS : references
+    USERS ||--o{ MESSAGE_RECEIPTS : references
+    USERS ||--o{ NOTIFICATIONS : references
+    USERS ||--o{ NOTIFICATIONS : references
+    POSTS ||--o{ NOTIFICATIONS : references
+    COMMENTS ||--o{ NOTIFICATIONS : references
+    STORIES ||--o{ NOTIFICATIONS : references
+    MESSAGES ||--o{ NOTIFICATIONS : references
+    FOLLOWS ||--o{ NOTIFICATIONS : references
+    USERS ||--o{ NOTIFICATION_PREFERENCES : references
+    USERS ||--o{ REPORTS : references
+    USERS ||--o{ REPORTS : references
+    POSTS ||--o{ REPORTS : references
+    COMMENTS ||--o{ REPORTS : references
+    STORIES ||--o{ REPORTS : references
+    MESSAGES ||--o{ REPORTS : references
+    REPORTS ||--o{ MODERATION_ACTIONS : references
+    USERS ||--o{ MODERATION_ACTIONS : references
+```

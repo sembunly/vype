@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: vype-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vype_db
+      POSTGRES_USER: vype_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - vype_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vype_user -d vype_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vype_postgres_data:
