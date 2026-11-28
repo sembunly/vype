@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>VYPE uses your photo library so you can create posts.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>VYPE uses your camera so you can capture a post or story.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

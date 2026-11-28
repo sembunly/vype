@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/vype_theme.dart';
+import '../core/theme/vype_theme.dart';
 
 class VypePage extends StatelessWidget {
   const VypePage({super.key, required this.title, required this.child});
@@ -87,39 +87,6 @@ class VypeButton extends StatelessWidget {
               ),
             )
           : Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
-    ),
-  );
-}
-
-class PlaceholderPanel extends StatelessWidget {
-  const PlaceholderPanel({
-    super.key,
-    required this.title,
-    required this.detail,
-  });
-  final String title, detail;
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.hourglass_empty_rounded,
-            size: 42,
-            color: VypeColors.muted,
-          ),
-          const SizedBox(height: 12),
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 6),
-          Text(
-            detail,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ],
-      ),
     ),
   );
 }
