@@ -106,8 +106,9 @@ class _Stories extends StatelessWidget {
     const labels = ['Your story', 'dara', 'sophia', 'alex', 'lina'];
     return SizedBox(
       height: 116,
-      child: Obx(
-        () => ListView.separated(
+      child: Obx(() {
+        final viewedStoryIndexes = controller.viewedStories.toSet();
+        return ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           itemCount: labels.length,
@@ -115,7 +116,7 @@ class _Stories extends StatelessWidget {
           itemBuilder: (_, index) => _StoryAvatar(
             label: labels[index],
             color: VypeColors.gallery[index % VypeColors.gallery.length],
-            viewed: controller.viewedStories.contains(index),
+            viewed: viewedStoryIndexes.contains(index),
             isCurrentUser: index == 0,
             onTap: () {
               if (index == 0) {
@@ -125,8 +126,8 @@ class _Stories extends StatelessWidget {
               controller.markStoryViewed(index);
             },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }
